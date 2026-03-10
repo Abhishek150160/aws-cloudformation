@@ -1,0 +1,22 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Create EC2 instance and S3 bucket
+
+Parameters:
+  LatestAL2023Ami:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-6.1-x86_64
+
+Resources:
+
+  MyEC2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref LatestAL2023Ami
+      InstanceType: t3.micro    # Free tier eligible
+      Tags:
+        - Key: Name
+          Value: MyCloudFormationEC2
+
+  MyS3Bucket:
+    Type: AWS::S3::Bucket
+    # No BucketName → AWS generates unique name
